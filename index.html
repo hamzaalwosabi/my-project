@@ -1,12 +1,525 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-<title>My Project</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حمزة الوصابي | باحث أمن سيبراني</title>
+    
+    <!-- سياسة أمان محتوى (CSP) لحماية إضافية حتى في الصفحات الثابتة -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; img-src data:; connect-src 'self';" />
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* تخصيصات قوية */
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #030712;
+            color: #e2e8f0;
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+        /* تأثير خلفية الشبكة السايبرية (Cyber Grid) */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: 
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        /* توهج خلفي متحرك */
+        .glow-orb {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            z-index: 0;
+            animation: floatGlow 15s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .glow-orb-2 {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            z-index: 0;
+            animation: floatGlow 20s infinite alternate-reverse ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 60px) scale(1.2); }
+        }
+
+        /* شريط التنقل الشفاف */
+        .navbar {
+            background-color: rgba(3, 7, 18, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+            z-index: 50;
+            position: fixed;
+            width: 100%;
+            top: 0;
+        }
+        .highlight-cyber {
+            color: #00f5ff;
+        }
+        .highlight-purple {
+            color: #a855f7;
+        }
+        .btn-cyber {
+            background: linear-gradient(135deg, #7c3aed, #00f5ff);
+            color: #030712;
+            font-weight: 700;
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.3);
+            transition: all 0.3s;
+        }
+        .btn-cyber:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.6);
+        }
+        .btn-outline-cyber {
+            border: 2px solid #00f5ff;
+            color: #00f5ff;
+            background: transparent;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-outline-cyber:hover {
+            background: #00f5ff;
+            color: #030712;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.4);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 245, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 245, 255, 0.4);
+            box-shadow: 0 20px 40px -12px rgba(0, 245, 255, 0.2);
+            transform: translateY(-8px);
+        }
+        .tech-tag-cyber {
+            background: rgba(0, 245, 255, 0.1);
+            color: #00f5ff;
+            padding: 0.2rem 0.9rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.15rem 0.2rem;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+        }
+        .form-input-cyber {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 0.75rem;
+            padding: 0.8rem 1.2rem;
+            width: 100%;
+            color: #e2e8f0;
+            transition: all 0.3s;
+        }
+        .form-input-cyber:focus {
+            outline: none;
+            border-color: #00f5ff;
+            box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .social-icon-cyber {
+            color: #94a3b8;
+            transition: all 0.3s;
+            font-size: 1.6rem;
+        }
+        .social-icon-cyber:hover {
+            color: #00f5ff;
+            transform: translateY(-3px) scale(1.1);
+            text-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+        }
+        /* تجعل المحتوى فوق الخلفيات */
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 10px;
+        }
+    </style>
 </head>
-
 <body>
-<h1>Hello World</h1>
-<p>This is my hosting project.</p>
-</body>
 
+    <!-- ===== الخلفيات السايبرية (ثابتة) ===== -->
+    <div class="cyber-grid"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb-2"></div>
+
+    <!-- ===== شريط التنقل ===== -->
+    <header class="navbar content-layer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl font-extrabold tracking-tight highlight-cyber">Hamza</span>
+                    <span class="text-sm font-medium text-gray-500 hidden sm:inline-block">|</span>
+                    <span class="text-xs font-medium text-gray-400 hidden sm:inline-block">CYBER • PENTEST</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#about" class="text-gray-300 hover:text-cyan-400 transition">عنّي</a>
+                    <a href="#services" class="text-gray-300 hover:text-cyan-400 transition">الخدمات</a>
+                    <a href="#projects" class="text-gray-300 hover:text-cyan-400 transition">المشاريع</a>
+                    <a href="#contact" class="text-gray-300 hover:text-cyan-400 transition">التواصل</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-block px-5 py-2 rounded-full btn-cyber text-sm">ابدأ الآن</a>
+                    <button id="menuToggle" class="md:hidden text-2xl p-2 rounded-lg hover:bg-white/5">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- قائمة الجوال -->
+        <div id="mobileMenu" class="md:hidden hidden px-4 pb-4 space-y-3 text-sm font-medium border-t border-cyan-500/10">
+            <a href="#about" class="block py-2 text-gray-300 hover:text-cyan-400 transition">عنّي</a>
+            <a href="#services" class="block py-2 text-gray-300 hover:text-cyan-400 transition">الخدمات</a>
+            <a href="#projects" class="block py-2 text-gray-300 hover:text-cyan-400 transition">المشاريع</a>
+            <a href="#contact" class="block py-2 text-gray-300 hover:text-cyan-400 transition">التواصل</a>
+        </div>
+    </header>
+
+    <main class="content-layer pt-16">
+        <!-- ===== الهيرو ===== -->
+        <section class="min-h-[90vh] flex items-center px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-6xl mx-auto w-full py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-right">
+                        <div class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span class="text-xs font-semibold tracking-wider text-cyan-400">السنة الرابعة • أمن سيبراني</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight">
+                            <span class="text-white">أنا</span>
+                            <span class="highlight-cyber">حمزة الوصابي</span>
+                            <span class="block text-3xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-purple-500 to-cyan-400 mt-2">باحث &amp; مختبر اختراق</span>
+                        </h1>
+                        <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
+                            طالب أمن سيبراني سنة رابعة، شغوف بتحليل الثغرات، اختبار الاختراق، وتطوير حلول أمنية مبتكرة. 
+                            أُقيّم وأُحصّن المواقع والتطبيقات ضد الهجمات السيبرانية.
+                        </p>
+                        <div class="mt-10 flex flex-wrap gap-5 justify-center lg:justify-start">
+                            <a href="#contact" class="px-8 py-3.5 rounded-full btn-cyber text-base"><i class="fas fa-shield-alt ml-2"></i> تواصل معي</a>
+                            <a href="#projects" class="px-8 py-3.5 rounded-full btn-outline-cyber text-base"><i class="fas fa-code ml-2"></i> استكشف أعمالي</a>
+                        </div>
+                        <!-- إحصائيات سريعة -->
+                        <div class="mt-12 flex flex-wrap gap-8 justify-center lg:justify-start">
+                            <div><span class="text-2xl font-black highlight-cyber">+30</span> <span class="text-gray-400 text-sm">ثغرة مكتشفة</span></div>
+                            <div><span class="text-2xl font-black highlight-cyber">+15</span> <span class="text-gray-400 text-sm">مشروع أمني</span></div>
+                            <div><span class="text-2xl font-black highlight-cyber">4</span> <span class="text-gray-400 text-sm">سنوات خبرة أكاديمية</span></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center lg:justify-start">
+                        <div class="w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-purple-600/20 to-cyan-400/20 flex items-center justify-center border border-cyan-500/30 relative">
+                            <i class="fas fa-user-secret text-8xl text-cyan-300/70"></i>
+                            <div class="absolute -bottom-4 -right-4 bg-cyan-500/20 backdrop-blur rounded-full p-4 border border-cyan-400/30">
+                                <i class="fas fa-lock text-3xl highlight-cyber"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== عني ===== -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-4">
+                    <span class="highlight-cyber">عن</span> <span class="text-white">حمزة</span>
+                </h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-14">شغفي يكمن في حماية الفضاء الرقمي من خلال المهارات التقنية والتحليلية</p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="glass-card rounded-2xl p-6 text-center">
+                        <div class="text-4xl text-cyan-400 mb-4"><i class="fas fa-bug"></i></div>
+                        <h4 class="text-xl font-bold mb-2">اكتشاف الثغرات</h4>
+                        <p class="text-sm text-gray-400">خبرة في فحص OWASP Top 10، واستخدام Burp Suite، وNmap، وMetasploit.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 text-center">
+                        <div class="text-4xl text-purple-400 mb-4"><i class="fas fa-mobile-alt"></i></div>
+                        <h4 class="text-xl font-bold mb-2">اختبار التطبيقات</h4>
+                        <p class="text-sm text-gray-400">اختبار اختراق تطبيقات الهاتف (Android/iOS) وتحليل الأمان المعماري.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 text-center">
+                        <div class="text-4xl text-cyan-400 mb-4"><i class="fas fa-code"></i></div>
+                        <h4 class="text-xl font-bold mb-2">تطوير الأدوات الأمنية</h4>
+                        <p class="text-sm text-gray-400">بناء سكربتات Python وFlutter لأتمتة المهام الأمنية وتقييم المخاطر.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== الخدمات ===== -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/5 border-y border-cyan-500/5">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-4">
+                    <span class="text-white">خدماتي</span> <span class="highlight-cyber">الأمنية</span>
+                </h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-14">أقدم حلولاً متكاملة لتأمين أعمالك وبنيتك التحتية</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card rounded-2xl p-7 border-r-4 border-cyan-400">
+                        <div class="text-4xl highlight-cyber mb-4"><i class="fas fa-globe"></i></div>
+                        <h3 class="text-xl font-bold mb-2">فحص ثغرات المواقع</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">تحليل معمق للمواقع الإلكترونية، اختبار حقن SQL، XSS، CSRF، وتقديم تقارير احترافية مع خطوات الإصلاح.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-7 border-r-4 border-purple-400">
+                        <div class="text-4xl highlight-purple mb-4"><i class="fas fa-apple-alt"></i></div>
+                        <h3 class="text-xl font-bold mb-2">اختبار اختراق التطبيقات</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">تقييم أمان تطبيقات Flutter وReact Native، تحليل الاتصالات، وحماية البيانات الحساسة.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-7 border-r-4 border-cyan-400">
+                        <div class="text-4xl highlight-cyber mb-4"><i class="fas fa-shield-virus"></i></div>
+                        <h3 class="text-xl font-bold mb-2">تقييم الأمان السيبراني</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">مراجعة شاملة للبنية التحتية، تحليل المخاطر، وتقديم استشارات استراتيجية لتعزيز المنظومة الأمنية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== المشاريع ===== -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-4">
+                    <span class="highlight-cyber">أعمالي</span> <span class="text-white">واختباراتي</span>
+                </h2>
+                <p class="text-center text-gray-400 max-w-2xl mx-auto mb-14">نماذج من مشاريعي في مجال الأمن السيبراني والتطوير</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- مشروع 1 -->
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-cyan-900/30 to-purple-900/30 p-6 flex items-center gap-4">
+                            <i class="fas fa-skull text-4xl highlight-cyber"></i>
+                            <span class="text-sm font-mono bg-black/30 px-3 py-1 rounded-full border border-cyan-500/20">Python • SQLi</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold">أداة فحص SQLi آلية</h4>
+                            <p class="text-sm text-gray-300 mt-1">سكربت بايثون يكتشف ثغرات SQL Injection في الواجهات، مع تقرير مفصل بالثغرات والمخاطر.</p>
+                            <div class="flex flex-wrap gap-1 my-4">
+                                <span class="tech-tag-cyber">Python</span>
+                                <span class="tech-tag-cyber">Requests</span>
+                                <span class="tech-tag-cyber">OWASP</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-sm highlight-cyber font-bold hover:underline"><i class="fab fa-github ml-1"></i> عرض الكود</a>
+                                <a href="#" class="text-sm text-gray-400 hover:text-white transition"><i class="fas fa-external-link-alt ml-1"></i> معاينة</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- مشروع 2 -->
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-900/30 to-cyan-900/30 p-6 flex items-center gap-4">
+                            <i class="fas fa-file-alt text-4xl highlight-purple"></i>
+                            <span class="text-sm font-mono bg-black/30 px-3 py-1 rounded-full border border-purple-500/20">Burp • Recon</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold">تقرير ثغرات منصة تجريبية</h4>
+                            <p class="text-sm text-gray-300 mt-1">تحليل أمني متكامل لمنصة تجارة إلكترونية تجريبية، يشمل 12 ثغرة مكتشفة مع خطوات الإصلاح.</p>
+                            <div class="flex flex-wrap gap-1 my-4">
+                                <span class="tech-tag-cyber">Burp Suite</span>
+                                <span class="tech-tag-cyber">Nmap</span>
+                                <span class="tech-tag-cyber">OWASP</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-sm highlight-cyber font-bold hover:underline"><i class="fab fa-github ml-1"></i> عرض الكود</a>
+                                <a href="#" class="text-sm text-gray-400 hover:text-white transition"><i class="fas fa-external-link-alt ml-1"></i> معاينة</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- مشروع 3 -->
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-cyan-900/30 to-blue-900/30 p-6 flex items-center gap-4">
+                            <i class="fas fa-lock text-4xl highlight-cyber"></i>
+                            <span class="text-sm font-mono bg-black/30 px-3 py-1 rounded-full border border-cyan-500/20">Flutter • Crypto</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold">خزانة كلمات مرور مشفرة</h4>
+                            <p class="text-sm text-gray-300 mt-1">تطبيق Flutter لتخزين كلمات المرور بتشفير AES-256، مع مصادقة بيومترية.</p>
+                            <div class="flex flex-wrap gap-1 my-4">
+                                <span class="tech-tag-cyber">Flutter</span>
+                                <span class="tech-tag-cyber">Firebase</span>
+                                <span class="tech-tag-cyber">AES</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-sm highlight-cyber font-bold hover:underline"><i class="fab fa-github ml-1"></i> عرض الكود</a>
+                                <a href="#" class="text-sm text-gray-400 hover:text-white transition"><i class="fas fa-external-link-alt ml-1"></i> معاينة</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- مشروع 4 -->
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-900/30 to-cyan-900/30 p-6 flex items-center gap-4">
+                            <i class="fas fa-terminal text-4xl highlight-purple"></i>
+                            <span class="text-sm font-mono bg-black/30 px-3 py-1 rounded-full border border-purple-500/20">Bash • Auto</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold">سكريبتات أتمتة الاختراق</h4>
+                            <p class="text-sm text-gray-300 mt-1">مجموعة من سكربتات Bash وPython لأتمتة عمليات الاستطلاع وجمع المعلومات عن الأهداف.</p>
+                            <div class="flex flex-wrap gap-1 my-4">
+                                <span class="tech-tag-cyber">Bash</span>
+                                <span class="tech-tag-cyber">Python</span>
+                                <span class="tech-tag-cyber">Recon</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-sm highlight-cyber font-bold hover:underline"><i class="fab fa-github ml-1"></i> عرض الكود</a>
+                                <a href="#" class="text-sm text-gray-400 hover:text-white transition"><i class="fas fa-external-link-alt ml-1"></i> معاينة</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== التواصل ===== -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/5 border-y border-cyan-500/5">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-4">
+                    <span class="highlight-cyber">تواصل</span> <span class="text-white">معي الآن</span>
+                </h2>
+                <p class="text-center text-gray-400 max-w-xl mx-auto mb-14">لنعمل معاً على تعزيز أمنك السيبراني</p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div class="lg:col-span-1 space-y-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl highlight-cyber">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">البريد</p>
+                                <p class="font-medium">hamza@cybersec.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl highlight-cyber">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">GitHub</p>
+                                <a href="#" class="font-medium hover:text-cyan-400 transition">github.com/hamza-pentest</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl highlight-cyber">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">LinkedIn</p>
+                                <a href="#" class="font-medium hover:text-cyan-400 transition">linkedin.com/in/hamza-cyber</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl highlight-cyber">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">WhatsApp</p>
+                                <a href="#" class="font-medium hover:text-cyan-400 transition">+967 700 000 000</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <form class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">الاسم</label>
+                                <input type="text" placeholder="أدخل اسمك" class="form-input-cyber" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">البريد الإلكتروني</label>
+                                <input type="email" placeholder="بريدك الإلكتروني" class="form-input-cyber" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">الرسالة</label>
+                                <textarea rows="4" placeholder="اكتب تفاصيل مشروعك أو استفسارك الأمني..." class="form-input-cyber"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-full btn-cyber text-base">
+                                <i class="fas fa-paper-plane ml-2"></i> إرسال رسالة مشفرة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== التذييل ===== -->
+    <footer class="py-8 px-4 border-t border-cyan-500/10 content-layer">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+            <p>&copy; 2026 <span class="highlight-cyber">Hamza Al-Wasabi</span>. جميع الحقوق محفوظة.</p>
+            <div class="flex gap-6">
+                <a href="#" class="social-icon-cyber"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-icon-cyber"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-icon-cyber"><i class="fab fa-twitter"></i></a>
+                <a href="#hero" class="text-cyan-400 hover:text-cyan-300 transition"><i class="fas fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        (function() {
+            // قائمة الجوال
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+            document.querySelectorAll('#mobileMenu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuToggle.querySelector('i').className = 'fas fa-bars';
+                });
+            });
+
+            // تمرير سلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // (اختياري) تأثير كتابة في الهيرو - لكنه معقد، سنتركه نظيفاً
+            console.log("🚀 موقع حمزة الوصابي للأمن السيبراني جاهز!");
+        })();
+    </script>
+</body>
 </html>
